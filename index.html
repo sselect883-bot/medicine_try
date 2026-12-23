@@ -5,14 +5,30 @@
     <title>服薬記録</title>
     <script src="app.js" defer></script>
     <link rel = "stylesheet" href="style.css">
-
+    <meta name="viewport" content="width=device-width,initial-scale=1">
 </head>
 <body>
-    <div class="title">
-        <h1>服薬メモ</h1>
-    </div>
     
+    <div class="container">
+        <div class="title">
+            <h1>服薬メモ</h1>
+        </div>
+    
+    
+    <p id="result"></p>
 
+    <ul id="medicine-list"></ul>
+
+    <section class="history-section">
+        <h2>服薬記録</h2>
+        <div class="history-filter">
+            <label for="history-date">日付を選択</label>
+            <input id="history-date" type="date">
+        </div>
+        
+        <ul id="history-list"></ul>
+    </section>
+    
     <form id="medicine-form">
         <div class = "input-form">
             <div class = "form-group">
@@ -39,41 +55,36 @@
             
         </div>
         
-    
-    
+        <div class="form-group">
+            <p>飲む時間帯</p>
 
-        <p>飲む時間帯</p>
+            <div class="time-slots">
+                <label>
+                    <input type="checkbox" name="slot" value="morning">
+                    朝
+                </label>
 
-            <label>
-                <input type="checkbox" name="slot" value="morning">
-                朝
-            </label>
+                <label>
+                    <input type="checkbox" name="slot" value="noon">
+                    昼
+                </label>
 
-            <label>
-                <input type="checkbox" name="slot" value="noon">
-                昼
-            </label>
-
-            <label>
-                <input type="checkbox" name="slot" value="night">
-                夜
-            </label>
-
+                <label>
+                    <input type="checkbox" name="slot" value="night">
+                    夜
+                </label>
+            </div>
             
-
-        <button id="submit-button" type="submit" >登録する</button>
-        <button id="cancel-button" type="submit" hidden>キャンセル</button>
-
+        </div>
+        
+        <div class="form-actions">
+            <button id="submit-button" type="submit" >登録する</button>
+            <button id="cancel-button" type="submit" hidden>キャンセル</button>
+        </div>
     </form>
-    <p id="result"></p>
+</div>
 
-    <ul id="medicine-list"></ul>
-
-    <h2>服薬記録</h2>
-    <label for="history-date">日付を選択</label>
-    <input id="history-date" type="date">
-
-    <ul id="history-list"></ul>
+    
 </body>
 
 

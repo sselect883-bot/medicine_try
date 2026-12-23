@@ -126,7 +126,19 @@ form.addEventListener('submit',(event)=>{
 function addMedicineToList(medicine){
 
     const item = document.createElement('li');
-    item.textContent = `${medicine.name}/${medicine.timing}/${medicine.quantity}個`;
+    item.className = 'medicine-card';
+
+    const info = document.createElement('div');
+    info.className = 'medicine-info';
+
+    const title = document.createElement('h3');
+    title.textContent = medicine.name;
+
+    const detail = document.createElement('p');
+    detail.textContent = `${medicine.timing} | ${medicine.quantity}個`;
+
+    info.append(title, detail);
+    item.append(info);
 
     const today = new Date().toLocaleDateString('ja-JP');
 
@@ -144,6 +156,11 @@ function addMedicineToList(medicine){
     ];
 
     medicine.slots ??= ['morning', 'noon', 'night'];
+
+    const toggleGroup = document.createElement('div');
+    toggleGroup.className = 'toggle-group';
+
+    item.append(toggleGroup);
 
     for (const slot of slots) {
 
@@ -173,38 +190,47 @@ function addMedicineToList(medicine){
                 return record.medicineId === medicine.id
                     && record.date === today
                     && record.slot === slot.key;
+            });
+
+            if (toggle.checked && index === -1) {
+                doseHistory.push({
+                    medicineId: medicine.id,
+                    name: medicine.name,
+                    timing: medicine.timing,
+                    quantity: medicine.quantity,
+                    date: today,
+                    slot: slot.key
+                });
+            }
+
+            if (!toggle.checked && index !== -1) {
+                doseHistory.splice(index, 1);
+            }
+
+            localStorage.setItem('medicines', JSON.stringify(medicines));
+            localStorage.setItem('doseHistory', JSON.stringify(doseHistory));
+
+            renderHistory();
         });
-
-    if (toggle.checked && index === -1) {
-        doseHistory.push({
-            medicineId: medicine.id,
-            name: medicine.name,
-            timing: medicine.timing,
-            quantity: medicine.quantity,
-            date: today,
-            slot: slot.key
-        });
-    }
-
-    if (!toggle.checked && index !== -1) {
-        doseHistory.splice(index, 1);
-    }
-
-    localStorage.setItem('medicines', JSON.stringify(medicines));
-    localStorage.setItem('doseHistory', JSON.stringify(doseHistory));
-
-    renderHistory();
-});
 
         label.append(slot.label, toggle);
-        item.append(' ', label);
+        label.className = 'toggle-label';
+        toggleGroup.append(label);
+
+        
     }
+
+    const actions = document.createElement('div');
+    actions.className = 'medicine-actions';
+
+    item.append(actions);
 
     const editButton = document.createElement('button');
     editButton.type = 'button';
     editButton.textContent = '編集';
 
-    item.append(' ',editButton);
+    //item.append(' ',editButton);
+    actions.append(editButton);
 
         editButton.addEventListener('click', () => {
         editingMedicine = medicine;
@@ -226,7 +252,8 @@ function addMedicineToList(medicine){
     const deleteButton = document.createElement('button');
     deleteButton.type = 'button';
     deleteButton.textContent = "削除";
-    item.append(' ', deleteButton);
+    //item.append(' ', deleteButton);
+    actions.append(deleteButton);
 
     deleteButton.addEventListener('click',()=>{
         const rows = Array.from(medicineList.children);
