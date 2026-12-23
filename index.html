@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>服薬記録</title>
+    <script src="app.js" defer></script>
+    <link rel = "stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="title">
+        <h1>服薬メモ</h1>
+    </div>
+    
+
+    <form id="medicine-form">
+        <div class = "input-form">
+            <div class = "form-group">
+                <label for="medicine-name">薬の名前</label>
+                <input id="medicine-name" type="text" required>
+            </div>
+            <div class = "form-group">
+                <label for="medicine-timing">飲むタイミング</label>
+                <select id="medicine-timing" required>
+                    <option value="食前">食前</option>
+                    <option value="食直前">食直前</option>
+                    <option value="食直後">食直後</option>
+                    <option value="食後">食後</option>
+                    <option value="食間">食間</option>
+                    <option value="起床時">起床時</option>
+                    <option value="就寝前">就寝前</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="medicine-quantity">個数</label>
+                <input id="medicine-quantity" type="number" min="1" value="1" required>
+            </div>
+            
+        </div>
+        
+    
+    
+
+        <p>飲む時間帯</p>
+
+            <label>
+                <input type="checkbox" name="slot" value="morning">
+                朝
+            </label>
+
+            <label>
+                <input type="checkbox" name="slot" value="noon">
+                昼
+            </label>
+
+            <label>
+                <input type="checkbox" name="slot" value="night">
+                夜
+            </label>
+
+            
+
+        <button id="submit-button" type="submit" >登録する</button>
+        <button id="cancel-button" type="submit" hidden>キャンセル</button>
+
+    </form>
+    <p id="result"></p>
+
+    <ul id="medicine-list"></ul>
+
+    <h2>服薬記録</h2>
+    <label for="history-date">日付を選択</label>
+    <input id="history-date" type="date">
+
+    <ul id="history-list"></ul>
+</body>
+
+
+</html>
+
